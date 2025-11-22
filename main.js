@@ -3,14 +3,14 @@ Crea un array composto da 10 automobili.
 Ogni oggetto automobile avrà le seguenti proprietà: marca, modello e alimentazione (benzina, diesel, gpl, elettrico, metano).
 
 Dividi le automobili in 3 array separati: nel primo array solo le auto a benzina, nel secondo solo le auto a diesel, nel terzo il resto delle auto.
- 
+
 Infine stampa separatamente i 3 array.
 */
 const cars = [
     {
         marca: "Audi" ,
         modello: "R8" ,
-        alimentazione: "Diesel" 
+        alimentazione: "Diesel"
     },
     {
         marca: "Lancia",
@@ -37,9 +37,9 @@ const cars = [
 const benzina =  cars.filter((element)=>(element.alimentazione == "Benzina"));
 const diesel = cars.filter((element)=>(element.alimentazione == "Diesel"));
 const noBenzNoDies = cars.filter((element) => ((element.alimentazione != "Diesel") && (element.alimentazione != "Benzina")));
-console.log(benzina);
-console.log(diesel);
-console.log(noBenzNoDies);
+console.log("macchine a benzina", benzina);
+console.log("macchine a diesel",diesel);
+console.log("macchine non a diesel ne a benzina",noBenzNoDies);
 
 /****************************************************************************************************************************/
 
@@ -48,11 +48,18 @@ console.log(noBenzNoDies);
 // Es: [‘pippo’, ‘PLUTO’, ‘Paperino’] => [‘Pippo’, ‘Pluto’, ‘Paperino’]
 const stringhe = ["pippo", "PLUTO", "Paperino"];
 
-stringhe.forEach((element,i,array)=>{
-    //array[i] = element.toLowerCase();
-    array[i] = element.charAt(0).toUpperCase() + element.slice(1,element.lenght).toLowerCase()
-});
-console.log(stringhe);
+// sostituisce i valori nell'array originale
+// stringhe.forEach((element,i,array)=>{
+//     //array[i] = element.toLowerCase();
+//     array[i] = element.charAt(0).toUpperCase() + element.slice(1,element.lenght).toLowerCase()
+// });
+// console.log(stringhe);
+const newString = stringhe.map(function (element) {
+    return (element.charAt(0).toUpperCase() + element.slice(1, element.lenght).toLowerCase());
+}
+);
+console.log("nuovo array di stringhe formattate",newString);
+
 /***************************************************************************************************************************/
 /*Crea un array di oggetti che rappresentano degli animali.
 Ogni animale ha un nome, una famiglia e una classe.
@@ -85,7 +92,7 @@ const animali = [
 ];
 
 const mammiferi = animali.filter((element) => (element.classe == "mammiferi"));
-console.log(mammiferi);
+console.log("animali mammiferi",mammiferi);
 /*************************************************************************************************************************************/
 
 /**
@@ -120,7 +127,7 @@ const persone = [
 ]
 
 const stringheDescrit = persone.map(function(element){
-    let valueEl = element.nome + " " + element.cognome; 
+    let valueEl = element.nome + " " + element.cognome;
     if (element.eta >= 18) {
         valueEl += " puo' guidare";
     } else {
